@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf9fc" />
+    <title>Graphgan Studio</title>
+    <link rel="icon" href="./assets/yarn.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/instructions.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap topbar">
+        <div class="brand"><img src="./assets/yarn.svg" alt="" />Graphgan Studio</div>
+        <nav aria-label="Designs and help">
+          <button id="designs"><i data-icon="folder-open"></i>My designs</button>
+          <span class="divider"></span>
+          <button id="help" aria-label="Help">
+            <i data-icon="circle-question-mark"></i><span>Help</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div class="identity">
+          <button id="rename" title="Rename design">
+            <h1 id="title"></h1>
+            <i data-icon="pencil"></i>
+          </button>
+          <span id="saved" role="status"></span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="new"><i data-icon="plus"></i>New design</button>
+          <button class="btn primary" id="compile">
+            <i data-icon="list-ordered"></i>Compile pattern
+          </button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="panel editor" aria-label="Chart editor">
+          <div class="toolbar">
+            <div class="group" id="tools" aria-label="Drawing tools" role="group">
+              <button data-tool="pencil" aria-label="Pencil (P)" aria-pressed="true">
+                <i data-icon="pencil"></i>
+              </button>
+              <button data-tool="eraser" aria-label="Eraser (E)"><i data-icon="eraser"></i></button>
+              <button data-tool="fill" aria-label="Fill (F)"><i data-icon="paint-bucket"></i></button>
+              <button data-tool="pick" aria-label="Pick color (I)"><i data-icon="pipette"></i></button>
+              <button data-tool="hand" aria-label="Pan (H)"><i data-icon="hand"></i></button>
+            </div>
+            <span class="divider"></span>
+            <div class="group">
+              <button id="undo" aria-label="Undo (Ctrl or ⌘ Z)"><i data-icon="undo-2"></i></button>
+              <button id="redo" aria-label="Redo (Ctrl or ⌘ Shift Z)"><i data-icon="redo-2"></i></button>
+              <button id="clear" aria-label="Clear chart"><i data-icon="trash-2"></i></button>
+            </div>
+            <div class="zoom group">
+              <button id="minus" aria-label="Zoom out"><i data-icon="minus"></i></button>
+              <output id="zoom">100%</output>
+              <button id="plus" aria-label="Zoom in"><i data-icon="plus"></i></button>
+              <span class="divider"></span>
+              <button id="fit" aria-label="Fit to view"><i data-icon="maximize"></i></button>
+            </div>
+          </div>
+          <div id="stage">
+            <div id="paper">
+              <canvas
+                id="chart"
+                tabindex="0"
+                aria-label="Crochet chart. Move with arrow keys and use Space to draw."
+              ></canvas>
+              <div id="ticks" aria-hidden="true"></div>
+              <div id="focus-cell"></div>
+            </div>
+          </div>
+          <div class="status">
+            <span><i data-icon="grid-3x3"></i><span id="size"></span></span>
+            <span class="divider"></span>
+            <span id="total"></span>
+            <label class="switch"><input type="checkbox" id="lines" checked />Grid lines</label>
+          </div>
+        </section>
+        <aside>
+          <section class="panel palette">
+            <div class="section-title">
+              <h2>Yarn palette</h2>
+              <button class="icon-btn" id="add" title="Add yarn color" aria-label="Add yarn color">
+                <i data-icon="plus"></i>
+              </button>
+            </div>
+            <div id="colors"></div>
+          </section>
+          <section class="panel settings">
+            <div class="section-title"><h2>Grid settings</h2></div>
+            <form id="dimensions">
+              <label>Stitches across<input type="number" required min="1" max="150" id="width" /></label>
+              <span>×</span>
+              <label>Rows<input type="number" required min="1" max="150" id="height" /></label>
+              <button class="btn primary" hidden id="resize">Apply size</button>
+            </form>
+            <div class="caption">Row 1 direction</div>
+            <div id="direction" role="group" aria-label="Row 1 direction">
+              <button data-direction="ltr">Left to right<i data-icon="arrow-right"></i></button>
+              <button data-direction="rtl"><i data-icon="arrow-left"></i>Right to left</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <dialog id="modal"></dialog>
+    <dialog id="pattern"></dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

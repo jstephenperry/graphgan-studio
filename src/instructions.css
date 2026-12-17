@@ -1,0 +1,223 @@
+dialog.instructions {
+  box-sizing: border-box;
+  width: min(720px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+  color: var(--ink);
+}
+
+.instructions-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instructions-heading h2 {
+  margin: 0 0 6px;
+  font:
+    650 clamp(23px, 4vw, 29px)/1.2 "Fraunces",
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+
+.instructions-meta,
+.instructions-guide,
+.instructions-progress,
+.instructions-copy-status,
+.instructions-finish {
+  color: var(--muted);
+}
+
+.instructions-meta,
+.instructions-copy-status {
+  margin: 0;
+}
+
+.instructions-guide {
+  margin: 17px 0 20px;
+  line-height: 1.55;
+}
+
+.instructions-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.instructions-copy-status {
+  font-size: 13px;
+}
+
+.instructions-copy-status:empty {
+  display: none;
+}
+
+.instructions-copy-field {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.instructions-progress {
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.instructions-rows,
+.instructions-runs {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.instructions-rows {
+  display: grid;
+  gap: 8px;
+}
+
+.instructions-row {
+  display: grid;
+  grid-template-columns: auto 112px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.instructions-row:has(.instructions-check:checked) {
+  background: var(--soft);
+}
+
+.instructions-check {
+  accent-color: var(--purple);
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+}
+
+.instructions-row-label {
+  display: grid;
+  gap: 3px;
+}
+
+.instructions-direction {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.instructions-direction .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.instructions-runs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.instructions-run {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.instructions-dot {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgb(0 0 0 / 17%);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.instructions-finish {
+  margin: 16px 0 0;
+}
+
+@media (max-width: 520px) {
+  dialog.instructions {
+    padding: 18px;
+  }
+
+  .instructions-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+
+  .instructions-runs {
+    grid-column: 2;
+  }
+}
+
+@media print {
+  html:has(dialog.instructions[open]),
+  body:has(dialog.instructions[open]) {
+    overflow: visible !important;
+    height: auto;
+    background: white;
+  }
+
+  body:has(dialog.instructions[open]) > :not(dialog.instructions),
+  dialog.instructions .instructions-toolbar,
+  dialog.instructions .instructions-close,
+  dialog.instructions .instructions-check,
+  dialog.instructions .instructions-progress,
+  dialog.instructions::backdrop {
+    display: none !important;
+  }
+
+  dialog.instructions[open] {
+    position: static;
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+    background: white;
+    color: black;
+  }
+
+  .instructions-rows {
+    display: block;
+  }
+
+  .instructions-row,
+  .instructions-row:has(.instructions-check:checked) {
+    grid-template-columns: 110px 1fr;
+    margin-bottom: 6pt;
+    background: white;
+    break-inside: avoid;
+  }
+
+  .instructions-runs {
+    grid-column: 2;
+  }
+
+  .instructions-dot {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
