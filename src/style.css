@@ -289,6 +289,41 @@ h1 {
     0 0 0 1px #49395838,
     0 3px 9px #35275314;
 }
+#chart[data-grid-lines="on"] {
+  box-shadow:
+    0 0 0 1px #000,
+    0 3px 9px #35275314;
+}
+#row-start {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: max-content;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--purple);
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  pointer-events: none;
+}
+#row-start:not([data-direction]) {
+  visibility: hidden;
+}
+#row-start[data-direction="rtl"] {
+  flex-direction: row-reverse;
+}
+#row-start .icon {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.4;
+}
+#row-start[data-direction="rtl"] .icon {
+  transform: scaleX(-1);
+}
 #focus-cell {
   display: none;
   position: absolute;
@@ -299,10 +334,10 @@ h1 {
 #ticks span {
   position: absolute;
   font:
-    500 11px "DM Sans",
+    600 11px "DM Sans",
     sans-serif;
   line-height: 1;
-  color: #827c90;
+  color: #575161;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -510,15 +545,23 @@ select {
   border-radius: 7px;
   color: var(--muted);
   height: 33px;
+  transition: none;
 }
 #direction .icon {
-  width: 15px;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.2;
 }
 #direction [aria-pressed="true"] {
-  color: var(--purple);
-  box-shadow: 0 1px 4px #240a4d20;
-  background: white;
-  font-weight: 650;
+  color: white;
+  background: var(--purple);
+  font-weight: 700;
+}
+#direction-hint {
+  margin-top: 8px;
+  color: #575161;
+  font-size: 13px;
+  line-height: 1.4;
 }
 dialog {
   color: var(--ink);
@@ -760,7 +803,7 @@ body:has(dialog[open]) {
     height: 42px;
   }
   #paper {
-    padding: 24px;
+    padding: 30px;
   }
   #ticks span {
     font-size: 10px;

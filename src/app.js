@@ -100,6 +100,11 @@ function refresh() {
   for (const button of $("direction").children) {
     button.ariaPressed = String(button.dataset.direction === design.firstDirection);
   }
+  const startSide = design.firstDirection === "ltr" ? "left" : "right";
+  const readingHint = `Start bottom ${startSide}.${h > 1 ? " Turn between rows." : ""}`;
+  if ($("direction-hint").textContent !== readingHint) {
+    $("direction-hint").textContent = readingHint;
+  }
   renderPalette();
   useTool(tool);
 }
@@ -197,7 +202,7 @@ $("new").onclick = () => {
     <span>×</span><label>Rows<input id="newHeight" type="number" min="1" max="150" value="30" required></label>
     </div><label>Row 1 direction<select id="first"><option value="ltr">Left to right</option>
     <option value="rtl">Right to left</option></select></label>
-    <p>Each square is one single crochet stitch. Start at the bottom and turn after each row.</p>`,
+    <p>Each square is one single crochet stitch. Row 1 starts at the bottom.</p>`,
     "Create design",
     () =>
       openDesign(
@@ -323,7 +328,7 @@ $("help").onclick = () =>
     `
   <p><strong>Draw a chart</strong><br>Choose a yarn and drag the pencil across the grid. Each square is one US single crochet stitch. The eraser restores the first yarn in the palette.</p>
   <p><strong>Drawing tools</strong><br>Use the bucket to fill a connected area or the eyedropper to pick a yarn. Zoom in for detail, then use the hand to move around the chart.</p>
-  <p><strong>Read your pattern</strong><br>Choose the direction for Row 1 and select Compile pattern. Start at the bottom and turn between rows. “3 Cream” means three single crochet stitches in Cream.</p>
+  <p><strong>Read your pattern</strong><br>Row 1 direction moves the Start arrow and sets the order of the compiled stitches. Your drawing stays in place. Work from the Start arrow and turn between rows. “3 Cream” means three single crochet stitches in Cream.</p>
   <p><strong>Keep your work</strong><br>Edits save in this browser. Copy or print your instructions before clearing site data. Row checkmarks last until you edit the chart or reload the page.</p>
   <p><strong>Shortcuts</strong><br>P pencil · E eraser · F fill · I pick color · H pan. Use arrow keys and Space on the grid to paint with the keyboard.</p>`,
   );

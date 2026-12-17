@@ -5,7 +5,7 @@ Draw a crochet chart and turn it into row-by-row instructions. The editor runs i
 ## Draw and compile a chart
 
 1. Choose a yarn color and paint the chart. Each square represents one US single crochet stitch.
-2. Choose the direction for Row 1, then compile the pattern. Row 1 starts at the bottom of the chart. Each successive row reverses direction.
+2. Choose **Row 1 direction**, then compile the pattern. The **Start** arrow marks the first stitch at the bottom left or bottom right. The setting changes the reading order and keeps your drawing in place. Each successive row reverses direction.
 3. Work the color counts in the order shown. For example, a row that reads “3 Cream, 2 Rose” calls for three single crochet stitches in Cream followed by two in Rose. Turn between rows.
 
 Saved designs stay with the browser profile and site address where you created them. They do not sync to other devices. Clearing site data removes them, and private browsing may discard them when the session ends.

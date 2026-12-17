@@ -71,9 +71,13 @@
                 id="chart"
                 tabindex="0"
                 aria-label="Crochet chart. Move with arrow keys and use Space to draw."
+                aria-describedby="direction-hint"
               ></canvas>
               <div id="ticks" aria-hidden="true"></div>
               <div id="focus-cell"></div>
+              <div id="row-start" aria-hidden="true">
+                <span>Start</span><i data-icon="arrow-right"></i>
+              </div>
             </div>
           </div>
           <div class="status">
@@ -106,6 +110,7 @@
               <button data-direction="ltr">Left to right<i data-icon="arrow-right"></i></button>
               <button data-direction="rtl"><i data-icon="arrow-left"></i>Right to left</button>
             </div>
+            <p id="direction-hint" aria-live="polite"></p>
           </section>
         </aside>
       </div>

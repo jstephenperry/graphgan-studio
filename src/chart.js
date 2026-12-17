@@ -5,34 +5,44 @@ const canvas = $("chart");
 const stage = $("stage");
 const paper = $("paper");
 const marker = $("focus-cell");
-let current, drawColor, tool, stroke, keyboardCell;
+let current, drawColor, tool, stroke, keyboardCell, renderedDirection;
 let zoom = 100;
 let cell = 1;
 let callbacks;
 
-export function renderCells(target, design, size, lines) {
+export function renderCells(target, design, size, lines, cssSize = size) {
   const { grid, colors } = design;
   const w = grid[0].length,
     h = grid.length;
   const table = new Map(colors.map(({ id, hex }) => [id, hex]));
-  const width = Math.round(w * size),
-    height = Math.round(h * size);
+  const width = Math.max(1, Math.round(w * size)),
+    height = Math.max(1, Math.round(h * size));
   if (target.width !== width || target.height !== height) {
     target.width = width;
     target.height = height;
   }
   const ctx = target.getContext("2d");
+  const column = (x) => Math.round((x * width) / w);
+  const row = (y) => Math.round((y * height) / h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       ctx.fillStyle = table.get(grid[y][x]);
-      ctx.fillRect(Math.round(x * size), Math.round(y * size), Math.ceil(size), Math.ceil(size));
+      ctx.fillRect(column(x), row(y), column(x + 1) - column(x), row(y + 1) - row(y));
     }
   }
-  if (!lines) return;
-  ctx.fillStyle = "rgba(40,26,67,.16)";
-  const thickness = Math.max(1, Math.round(devicePixelRatio * 0.7));
-  for (let x = 1; x < w; x++) ctx.fillRect(Math.round(x * size), 0, thickness, height);
-  for (let y = 1; y < h; y++) ctx.fillRect(0, Math.round(y * size), width, thickness);
+  const pxPerColumn = width / w;
+  const pxPerRow = height / h;
+  if (!lines || cssSize < 4 || Math.min(pxPerColumn, pxPerRow) < 4) return;
+  ctx.fillStyle = "#000";
+  const cssThickness = cssSize < 8 ? 1 : 1.5;
+  const xThickness = Math.max(1, (cssThickness * pxPerColumn) / cssSize);
+  const yThickness = Math.max(1, (cssThickness * pxPerRow) / cssSize);
+  for (let x = 1; x < w; x++) {
+    ctx.fillRect(Math.round(column(x) - xThickness / 2), 0, xThickness, height);
+  }
+  for (let y = 1; y < h; y++) {
+    ctx.fillRect(0, Math.round(row(y) - yThickness / 2), width, yThickness);
+  }
 }
 
 function paint() {
@@ -41,20 +51,27 @@ function paint() {
     3,
     8192 / Math.max(canvas.clientWidth, canvas.clientHeight),
   );
-  renderCells(canvas, current, cell * ratio, $("lines").checked && cell >= 4);
+  const lines = $("lines").checked;
+  canvas.dataset.gridLines = lines ? "on" : "off";
+  renderCells(canvas, current, cell * ratio, lines, cell);
 }
 
 export function showChart(design, activeColor, selectedTool) {
+  const directionChanged =
+    current?.id === design.id && renderedDirection && renderedDirection !== design.firstDirection;
   current = design;
+  renderedDirection = design.firstDirection;
   drawColor = activeColor;
   tool = selectedTool;
   canvas.style.cursor = tool === "hand" ? "grab" : "crosshair";
   const width = current.grid[0].length,
     height = current.grid.length;
-  const padding = parseFloat(getComputedStyle(paper).paddingLeft);
+  const padding = getComputedStyle(paper);
+  const horizontalPadding = parseFloat(padding.paddingLeft) + parseFloat(padding.paddingRight);
+  const verticalPadding = parseFloat(padding.paddingTop) + parseFloat(padding.paddingBottom);
   const base = Math.min(
-    (stage.clientWidth - padding * 2) / width,
-    (stage.clientHeight - padding * 2) / height,
+    (stage.clientWidth - horizontalPadding) / width,
+    (stage.clientHeight - verticalPadding) / height,
     64,
   );
   cell = Math.max(1, Math.floor(((base * zoom) / 100) * 4) / 4);
@@ -73,6 +90,24 @@ export function showChart(design, activeColor, selectedTool) {
   const step = cell >= 6 ? 5 : cell >= 3 ? 10 : 25;
   const left = canvas.offsetLeft,
     top = canvas.offsetTop;
+  const rowStart = $("row-start");
+  if (rowStart) {
+    const rtl = current.firstDirection === "rtl";
+    rowStart.dataset.direction = rtl ? "rtl" : "ltr";
+    const labelWidth = rowStart.offsetWidth;
+    const labelLeft = Math.max(
+      4,
+      Math.min(rtl ? left + width * cell - labelWidth : left, paper.clientWidth - labelWidth - 4),
+    );
+    const labelTop = top + height * cell + 4;
+    rowStart.style.left = (rtl ? labelLeft + labelWidth : labelLeft) + "px";
+    rowStart.style.top = labelTop + "px";
+    rowStart.style.transform = rtl ? "translateX(-100%)" : "";
+    if (directionChanged && zoom !== 100) {
+      stage.scrollLeft = rtl ? labelLeft + labelWidth + 8 - stage.clientWidth : labelLeft - 8;
+      stage.scrollTop = labelTop + rowStart.offsetHeight + 8 - stage.clientHeight;
+    }
+  }
   for (let x = 1; x <= width; x++) {
     if (x === 1 || x % step === 0) label(x, left + (x - 0.5) * cell, top - 16);
   }
